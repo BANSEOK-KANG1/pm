@@ -13,7 +13,7 @@ export const profile = {
   oneLineIntro:
     "퍼포먼스 현장에서 CPA·ROAS를 보며 '무엇이 클릭을 넘어 전환을 만드는지'를 배웠고, 지금은 그 감각을 제품·가설·프로토타입으로 이어갑니다.",
   summary:
-    "글로벌알파미디어에서 Meta·Google·TikTok 캠페인을 운영하며 UTM·GA4/GTM으로 '광고 클릭 → 문의 전환' 퍼널을 직접 설계했습니다. 동시에 130K+ 리뷰 마이닝, YouTube KPI 재정의, A/B 실험, Next.js MVP까지 — 마케팅에서 쓰던 후킹·측정·반복 개선을 PM 사이클(리서치 → 가설 → 검증)에 그대로 적용합니다. 말로만 기획하지 않고, AI로 리서치·프로토타입 속도를 높여 '다음 주 실험'까지 끌고 갑니다.",
+    "글로벌알파미디어에서 Meta·Google·TikTok 캠페인을 운영하며 UTM·GA4/GTM으로 '광고 클릭 → 문의 전환' 퍼널을 직접 설계했습니다. 동시에 Day Anchor(Next.js+Supabase PWA), Growth Analytics Hub(Meta·YouTube API Streamlit) 등 Live 앱을 직접 만들고, 130K+ 리뷰 마이닝·A/B 실험까지 — 마케팅의 후킹·측정·반복 개선을 PM 사이클에 그대로 적용합니다.",
   email: "kangbs2486@gmail.com",
   phone: "010-9630-2486",
   showPhone: true,
@@ -34,7 +34,9 @@ export const profile = {
     "130K+ Review Mining",
     "A/B & Hypothesis Testing",
     "GA4 · GTM · UTM",
-    "0→1 Prototyping",
+    "0→1 App Build",
+    "API Integration",
+    "Live Demo · Production",
     "AI-Augmented PM",
   ],
   jdHighlights: [
@@ -51,7 +53,7 @@ export const profile = {
     {
       label: "프로토타입 · 0→1 빌드",
       description:
-        "랜딩 한 장보다 클릭 가능한 MVP. Day Anchor — PWA 프로토타입에서 Supabase·Vercel 프로덕션까지 직접",
+        "랜딩 한 장보다 클릭 가능한 MVP. Day Anchor(PWA→Supabase 프로덕션), Growth Hub(Meta·YouTube API Streamlit Live) 직접 개발·배포",
     },
     {
       label: "데이터 기반 의사결정",

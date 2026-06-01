@@ -92,12 +92,53 @@ export const projects: ProjectCase[] = [
     ],
   },
   {
+    slug: "growth-analytics-hub",
+    title: "Growth Analytics Hub — Meta · YouTube API 앱",
+    summary:
+      "Meta Marketing API로 소재·CPA/CTR 패턴을 분석하고, YouTube Data API로 KR 트렌드 vs 마케팅 키워드 gap → Shoot Brief를 생성하는 Streamlit 멀티페이지 앱. Live Demo 운영 중.",
+    period: "2025 – 2026",
+    tags: ["Streamlit", "Meta Marketing API", "YouTube API", "Live App"],
+    featured: false,
+    githubUrl:
+      "https://github.com/BANSEOK-KANG1/Growth/tree/main/apps/meta-creative-analyzer",
+    liveUrl: "https://growth-peter.streamlit.app/",
+    problem:
+      "퍼포머로 일하면서 '소재·콘텐츠 방향을 데이터로 도출하는 도구'가 필요했지만, 리포트만으로는 팀과 빠르게 실험하기 어려웠습니다. Meta 소재 성과와 YouTube 트렌드를 API로 붙인 클릭 가능한 앱이 필요했습니다.",
+    hypothesis: [
+      "H1. Meta Marketing API로 소재 메타(카피, CTA, 포맷)와 CPA/CTR/CVR을 연결하면 다음 소재 방향 Brief를 자동 생성할 수 있다.",
+      "H2. YouTube Data API로 KR 트렌드 vs 마케팅 키워드 gap을 보면 이번 주 촬영·콘텐츠 액션을 도출할 수 있다.",
+    ],
+    method: [
+      "Streamlit 멀티페이지 앱 구조 (Meta Creative / YouTube KR Trends)",
+      "Meta Marketing API — 소재 메타 + 성과 지표 통합, Direction Brief 생성",
+      "YouTube Data API v3 — 트렌딩·키워드 검색, engagement gap 분석",
+      "Docker + Railway / Streamlit Cloud 배포, Secrets로 API Key 관리",
+    ],
+    results: [
+      "Live Demo 배포 (growth-peter.streamlit.app)",
+      "Meta 소재 Direction Brief + YouTube Shoot Brief 자동 생성",
+      "Growth 포트폴리오와 Live App 연동",
+    ],
+    decision:
+      "분석 노트북이 아닌 '팀이 바로 쓰는 앱' 형태로 Streamlit 선택. API Key는 Secrets 분리, Meta는 Sample mode 기본으로 공개 URL 안전성 확보.",
+    learnings: [
+      "PM이 API 스펙·쿼터·에러 핸들링을 이해하면 개발팀과의 대화 속도가 빨라짐",
+      "Live Demo가 있으면 '만들 수 있다'가 아니라 '돌아간다'로 증명됨",
+      "퍼포먼스 현장 문제 → API 연동 앱으로 직접 연결하는 패턴 확립",
+    ],
+    metrics: [
+      { label: "연동 API", value: "Meta + YouTube" },
+      { label: "배포", value: "Live Demo" },
+      { label: "페이지", value: "2+" },
+    ],
+  },
+  {
     slug: "day-anchor",
     title: "Day Anchor — 캘린더 기반 데일리 플래너",
     summary:
       "큰 월간 달력을 중심으로 일정, 체크리스트, 메모, 하루 회고를 관리하는 Next.js + Supabase PWA. 프로토타입에서 프로덕션까지 0→1 빌드.",
     period: "2025 – 2026",
-    tags: ["Next.js", "Supabase", "PWA", "0→1 Build"],
+    tags: ["Next.js", "Supabase", "PWA", "0→1 Build", "Live App"],
     featured: true,
     githubUrl: "https://github.com/BANSEOK-KANG1/day-anchor",
     liveUrl: "https://day-anchor.vercel.app",
@@ -109,7 +150,7 @@ export const projects: ProjectCase[] = [
     ],
     method: [
       "바닐라 JS PWA 프로토타입으로 UX 검증",
-      "Next.js 15 + Supabase Auth/Postgres/Storage/Realtime로 프로덕션 전환",
+      "Next.js 15 + Supabase Auth/Postgres/Storage/Realtime API 연동",
       "일정 블록 CRUD, 체크리스트, 텍스트/음성 메모, 7일 인사이트 구현",
       "Vercel 배포 및 PWA 홈화면 설치 지원",
     ],

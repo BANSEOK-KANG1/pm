@@ -40,6 +40,20 @@ export const experienceTimeline: ExperienceEntry[] = [
   },
   {
     period: "2025 – 2026",
+    category: "App & API Build",
+    company: "개인 프로젝트",
+    title: "직접 앱 개발 · API 연동 — Live Demo까지",
+    description:
+      "PM으로서 '만들 수 있다'를 증명하기 위해, 기획에서 멈추지 않고 클릭 가능한 앱과 API 파이프라인을 직접 구축했습니다. Supabase 백엔드 PWA, Meta·YouTube API Streamlit, Kaggle ETL까지 — Problem Solver와 페어로 일할 때 프로토타입·API 스펙 대화가 가능한 수준입니다.",
+    bullets: [
+      "Day Anchor — Next.js + Supabase Realtime PWA, Vercel 프로덕션 (day-anchor.vercel.app)",
+      "Growth Analytics Hub — Meta Marketing API + YouTube Data API, Streamlit Live (growth-peter.streamlit.app)",
+      "yt-trend · kpop-ab-lab · Olist — YouTube/Kaggle/Wikimedia API 연동 분석·실험 도구",
+      "PM Portfolio — Next.js static export + GitHub Pages 자동 배포 (banseok-kang1.github.io/pm)",
+    ],
+  },
+  {
+    period: "2025 – 2026",
     category: "Personal Project",
     company: "개인 프로젝트",
     title: "PM 사고 실습 — 6개+ 프로젝트로 가설→검증 루프 반복",

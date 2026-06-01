@@ -127,6 +127,30 @@ export default function Hero() {
               <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
                 {profile.summary}
               </p>
+              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <a
+                  href="#build"
+                  className="font-medium text-accent hover:underline"
+                >
+                  직접 만든 앱 · API →
+                </a>
+                <a
+                  href="https://day-anchor.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted hover:text-foreground hover:underline"
+                >
+                  Day Anchor Live
+                </a>
+                <a
+                  href="https://growth-peter.streamlit.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted hover:text-foreground hover:underline"
+                >
+                  Growth Hub Live
+                </a>
+              </div>
             </div>
 
             {/* JD highlights */}

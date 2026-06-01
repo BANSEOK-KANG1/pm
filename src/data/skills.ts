@@ -26,14 +26,25 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    category: "제품 / 개발",
+    category: "제품 / 앱 개발",
     items: [
-      "Next.js / React / TypeScript",
-      "Supabase (Auth, Postgres, Realtime)",
-      "Streamlit",
-      "FastAPI (학습 중)",
-      "프로토타이핑 (0→1)",
-      "PWA",
+      "Next.js / React / TypeScript — 프로덕션 PWA (Day Anchor)",
+      "Supabase Auth · Postgres · Realtime · Storage API",
+      "Streamlit 멀티페이지 앱 · Live Demo 배포",
+      "FastAPI (학습 중) · REST API 설계",
+      "PWA · Vercel / Railway / GitHub Pages 배포",
+      "0→1 프로토타입 → 프로덕션 직접 전환",
+    ],
+  },
+  {
+    category: "API 연동",
+    items: [
+      "YouTube Data API v3 — 트렌드·키워드·ER 분석",
+      "Meta Marketing API — 소재·CPA/CTR/CVR 분석",
+      "Kaggle API — ETL 자동화 (GitHub Actions)",
+      "Supabase REST · Realtime API",
+      "Wikimedia · Last.fm — 다중 신호 지수",
+      "OpenAI API — Agent·분석 자동화",
     ],
   },
   {
@@ -44,8 +55,7 @@ export const skillGroups: SkillGroup[] = [
       "Figma (기본)",
       "ChatGPT / Claude / Cursor",
       "Prompt Engineering / OpenAI API",
-      "Vercel 배포",
-      "Kaggle API / ETL",
+      "Vercel · Railway 배포",
     ],
   },
 ];

@@ -30,10 +30,10 @@ export const fitEntries: FitEntry[] = [
     id: "execution",
     requirement: "생각과 실행 사이의 간격이 짧음",
     description:
-      "랜딩 페이지 A/B처럼, 아이디어를 당일 클릭 가능한 MVP로 — PWA 프로토타입에서 Next.js + Supabase 프로덕션·Vercel 배포까지 직접.",
+      "랜딩 페이지 A/B처럼, 아이디어를 당일 클릭 가능한 MVP로 — Day Anchor(PWA→Supabase 프로덕션), Growth Hub(Meta·YouTube API Streamlit Live) 직접 개발·배포.",
     projectSlug: "day-anchor",
     projectTitle: "Day Anchor — 캘린더 기반 데일리 플래너",
-    evidence: "프로토타입 → 프로덕션, Vercel 배포 완료",
+    evidence: "Day Anchor + Growth Hub Live Demo, Vercel·Streamlit 배포",
   },
   {
     id: "resilience",

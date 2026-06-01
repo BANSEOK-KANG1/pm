@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import AppsApiSection from "@/components/AppsApiSection";
 import PmThinkingSection from "@/components/PmThinkingSection";
 import FitSection from "@/components/FitSection";
 import CasesSection from "@/components/CasesSection";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <AppsApiSection />
       <PmThinkingSection alt />
       <FitSection />
       <CasesSection alt />
