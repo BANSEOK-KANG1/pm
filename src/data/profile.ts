@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/paths";
+
 export type JdHighlight = {
   label: string;
   description: string;
@@ -120,7 +122,7 @@ export function getContactLinks(): ContactLink[] {
     },
     {
       label: "이력서 PDF",
-      href: profile.resumePdfPath,
+      href: assetPath(profile.resumePdfPath),
     },
   );
 

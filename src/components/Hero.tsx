@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { profile, getContactLinks } from "@/data/profile";
+import { assetPath } from "@/lib/paths";
 
 export default function Hero() {
   const contactLinks = getContactLinks();
@@ -14,7 +15,7 @@ export default function Hero() {
           <aside className="mx-auto w-full max-w-[260px] md:sticky md:top-24 md:mx-0">
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-border bg-surface">
               <Image
-                src={profile.photoPath}
+                src={assetPath(profile.photoPath)}
                 alt={`${profile.nameKo} 프로필 사진`}
                 fill
                 className="object-cover object-top"
