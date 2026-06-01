@@ -3,17 +3,37 @@
 import Image from "next/image";
 import { profile, getContactLinks } from "@/data/profile";
 import { assetPath } from "@/lib/paths";
+import VisualCover from "./VisualCover";
+
+const liveApps = [
+  {
+    id: "day-anchor",
+    name: "Day Anchor",
+    url: "https://day-anchor.vercel.app",
+    label: "Production",
+  },
+  {
+    id: "growth-analytics-hub",
+    name: "Growth Hub",
+    url: "https://growth-peter.streamlit.app/",
+    label: "Live Demo",
+  },
+];
 
 export default function Hero() {
   const contactLinks = getContactLinks();
 
   return (
-    <section id="intro" className="border-b border-border">
-      <div className="mx-auto max-w-5xl px-6 py-16 md:min-h-[calc(100vh-4rem)] md:py-20">
+    <section
+      id="intro"
+      className="relative overflow-hidden border-b border-border"
+    >
+      <div className="pointer-events-none absolute inset-0 mesh-gradient" />
+
+      <div className="relative mx-auto max-w-5xl px-6 py-16 md:min-h-[calc(100vh-4rem)] md:py-20">
         <div className="grid items-start gap-10 md:grid-cols-[minmax(220px,260px)_minmax(0,1fr)] md:gap-12 lg:gap-14">
-          {/* Left: Photo + basic info */}
           <aside className="mx-auto w-full max-w-[260px] md:sticky md:top-24 md:mx-0">
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-border bg-surface">
+            <div className="photo-glow relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src={assetPath(profile.photoPath)}
                 alt={`${profile.nameKo} 프로필 사진`}
@@ -33,12 +53,32 @@ export default function Hero() {
               <p className="mt-1 text-sm text-muted">{profile.role}</p>
               <p className="text-sm text-muted">{profile.location}</p>
             </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              {liveApps.map((app) => (
+                <a
+                  key={app.id}
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-elevated group overflow-hidden rounded-xl"
+                >
+                  <VisualCover
+                    id={app.id}
+                    badge={app.label}
+                    compact
+                    className="rounded-none"
+                  />
+                  <p className="px-2 py-2 text-center text-xs font-medium group-hover:text-accent">
+                    {app.name}
+                  </p>
+                </a>
+              ))}
+            </div>
           </aside>
 
-          {/* Right: Contact + intro */}
           <div className="min-w-0">
-            {/* Contact */}
-            <div className="rounded-lg border border-border p-5 md:p-6">
+            <div className="card-elevated rounded-2xl p-5 md:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-accent">
                 Contact
               </h2>
@@ -94,18 +134,18 @@ export default function Hero() {
                   </dd>
                 </div>
               </dl>
-              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-5 text-sm">
+              <div className="mt-5 flex flex-wrap gap-2 border-t border-border pt-5">
                 {contactLinks.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
-                    className={
+                    className={`pill transition-colors ${
                       link.primary
-                        ? "font-medium text-accent hover:underline"
-                        : "text-muted transition-colors hover:text-foreground hover:underline"
-                    }
+                        ? "border-accent/30 bg-accent/10 text-accent"
+                        : "text-muted hover:border-accent/20 hover:text-foreground"
+                    }`}
                   >
                     {link.label}
                   </a>
@@ -113,12 +153,11 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Headline & intro */}
             <div className="mt-8 md:mt-10">
-              <p className="text-sm font-medium text-accent">
+              <span className="pill border-accent/30 bg-accent/10 text-accent">
                 PM Portfolio · Problem Solver Fit
-              </p>
-              <h2 className="mt-3 text-2xl font-bold leading-snug tracking-tight md:text-3xl md:leading-tight">
+              </span>
+              <h2 className="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl md:leading-tight lg:text-4xl">
                 {profile.headline}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-foreground/90 md:text-lg">
@@ -127,45 +166,37 @@ export default function Hero() {
               <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
                 {profile.summary}
               </p>
-              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                <a
-                  href="#build"
-                  className="font-medium text-accent hover:underline"
-                >
-                  직접 만든 앱 · API →
-                </a>
-                <a
-                  href="https://day-anchor.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted hover:text-foreground hover:underline"
-                >
-                  Day Anchor Live
-                </a>
-                <a
-                  href="https://growth-peter.streamlit.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted hover:text-foreground hover:underline"
-                >
-                  Growth Hub Live
-                </a>
-              </div>
+              <a
+                href="#build"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/90"
+              >
+                직접 만든 앱 · API 보기 →
+              </a>
             </div>
 
-            {/* JD highlights */}
             <div className="mt-10">
               <h3 className="text-sm font-semibold text-foreground">
                 마케팅 현장에서 검증한 PM 역량
               </h3>
-              <dl className="mt-5 divide-y divide-border rounded-lg border border-border">
-                {profile.jdHighlights.map((item) => (
+              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                {profile.jdHighlights.map((item, i) => (
                   <div
                     key={item.label}
-                    className="grid gap-1 px-5 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6"
+                    className="card-elevated rounded-xl p-4"
+                    style={{
+                      borderLeftWidth: "3px",
+                      borderLeftColor: [
+                        "#2563eb",
+                        "#059669",
+                        "#7c3aed",
+                        "#d97706",
+                        "#0891b2",
+                        "#e11d48",
+                      ][i % 6],
+                    }}
                   >
-                    <dt className="text-sm font-medium">{item.label}</dt>
-                    <dd className="text-sm leading-relaxed text-muted">
+                    <dt className="text-sm font-semibold">{item.label}</dt>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-muted">
                       {item.description}
                     </dd>
                   </div>
@@ -173,10 +204,13 @@ export default function Hero() {
               </dl>
             </div>
 
-            {/* Keywords */}
-            <p className="mt-8 text-sm text-muted">
-              {profile.keywords.join(" · ")}
-            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {profile.keywords.map((kw) => (
+                <span key={kw} className="pill text-muted">
+                  {kw}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>

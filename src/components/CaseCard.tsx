@@ -2,54 +2,63 @@
 
 import Link from "next/link";
 import { ProjectCase } from "@/data/projects";
+import VisualCover from "./VisualCover";
 
-export default function CaseCard({
-  project,
-}: {
-  project: ProjectCase;
-  index: number;
-}) {
+export default function CaseCard({ project }: { project: ProjectCase; index: number }) {
   return (
-    <article className="px-5 py-5">
-      <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
-        {project.tags.slice(0, 3).map((tag) => (
-          <span key={tag}>{tag}</span>
-        ))}
-      </div>
-
-      <h3 className="font-medium leading-snug">{project.title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
-        {project.summary}
-      </p>
-
-      {project.metrics && (
-        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-          {project.metrics.map((m) => (
-            <div key={m.label}>
-              <span className="font-semibold text-foreground">{m.value}</span>
-              <span className="ml-1.5 text-muted">{m.label}</span>
-            </div>
+    <article className="card-elevated group flex flex-col overflow-hidden rounded-2xl">
+      <VisualCover id={project.slug} className="rounded-none" />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-wrap gap-1.5">
+          {project.tags.slice(0, 3).map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[10px] font-medium text-accent"
+            >
+              {tag}
+            </span>
           ))}
         </div>
-      )}
 
-      <div className="mt-4 flex items-center gap-4 text-sm">
-        <Link
-          href={`/work/${project.slug}`}
-          className="font-medium text-accent hover:underline"
-        >
-          상세 보기
-        </Link>
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted transition-colors hover:text-foreground"
-          >
-            Live Demo
-          </a>
+        <h3 className="mt-3 font-semibold leading-snug group-hover:text-accent">
+          {project.title}
+        </h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+          {project.summary}
+        </p>
+
+        {project.metrics && (
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            {project.metrics.map((m) => (
+              <div
+                key={m.label}
+                className="rounded-lg bg-surface px-2 py-2 text-center"
+              >
+                <p className="text-sm font-bold text-foreground">{m.value}</p>
+                <p className="text-[10px] text-muted">{m.label}</p>
+              </div>
+            ))}
+          </div>
         )}
+
+        <div className="mt-5 flex items-center gap-4 border-t border-border pt-4 text-sm">
+          <Link
+            href={`/work/${project.slug}`}
+            className="font-semibold text-accent hover:underline"
+          >
+            상세 보기 →
+          </Link>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted transition-colors hover:text-foreground"
+            >
+              Live Demo
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
