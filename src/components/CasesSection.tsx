@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { getFeaturedProjects } from "@/data/projects";
 import CaseCard from "./CaseCard";
 import Section from "./Section";
@@ -18,6 +19,14 @@ export default function CasesSection({ alt }: Props) {
       alt={alt}
       wide
     >
+      <div className="mb-6 flex justify-end">
+        <Link
+          href="/work/"
+          className="text-sm font-semibold text-accent hover:underline"
+        >
+          Work Archive 전체 보기 →
+        </Link>
+      </div>
       <div className="grid gap-6 md:grid-cols-2">
         {featured.map((project, i) => (
           <CaseCard key={project.slug} project={project} index={i} />

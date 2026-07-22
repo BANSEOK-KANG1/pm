@@ -166,12 +166,28 @@ export default function Hero() {
               <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
                 {profile.summary}
               </p>
-              <a
-                href="#build"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/90"
-              >
-                직접 만든 앱 · API 보기 →
-              </a>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#build"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/90"
+                >
+                  직접 만든 앱 · API 보기 →
+                </a>
+                <a
+                  href={assetPath("/work/")}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-accent/40 hover:text-accent"
+                >
+                  Work Archive
+                </a>
+                <a
+                  href="https://banseok-kang1.github.io/Growth/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-accent/40 hover:text-accent"
+                >
+                  Growth 포트폴리오
+                </a>
+              </div>
             </div>
 
             <div className="mt-10">

@@ -3,16 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import { assetPath } from "@/lib/paths";
 
 const navLinks = [
-  { href: "#intro", label: "Intro" },
-  { href: "#build", label: "Build" },
-  { href: "#thinking", label: "Thinking" },
-  { href: "#fit", label: "Fit" },
-  { href: "#cases", label: "Cases" },
-  { href: "#ai", label: "AI" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { href: assetPath("/#intro"), label: "Intro" },
+  { href: assetPath("/#build"), label: "Build" },
+  { href: assetPath("/#thinking"), label: "Thinking" },
+  { href: assetPath("/#fit"), label: "Fit" },
+  { href: assetPath("/work/"), label: "Work" },
+  { href: assetPath("/#ai"), label: "AI" },
+  { href: assetPath("/#skills"), label: "Skills" },
+  { href: assetPath("/#contact"), label: "Contact" },
 ];
 
 export default function Nav() {

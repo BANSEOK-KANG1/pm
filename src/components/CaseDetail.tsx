@@ -75,10 +75,10 @@ export default function CaseDetail({ project }: { project: ProjectCase }) {
           </a>
         )}
         <Link
-          href="/#cases"
+          href="/work/"
           className="pill text-muted hover:text-foreground"
         >
-          ← 모든 케이스
+          ← Work Archive
         </Link>
       </div>
     </article>
