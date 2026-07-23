@@ -31,21 +31,19 @@ export default function SkillGrid({ alt }: Props) {
           return (
             <div
               key={group.category}
-              className="card-elevated overflow-hidden rounded-2xl"
+              className="card-elevated overflow-hidden rounded-sm"
             >
-              <div
-                className={`bg-gradient-to-r px-5 py-3 ${visual.gradient}`}
-              >
-                <div className="flex items-center gap-2 text-white">
-                  <span className="text-lg">{visual.icon}</span>
-                  <h3 className="text-sm font-semibold">{group.category}</h3>
-                </div>
+              <div className="flex items-center gap-3 border-b border-border bg-foreground px-5 py-3 text-background">
+                <span className="font-[family-name:var(--font-metric)] text-xs font-semibold tabular-nums text-teal-300">
+                  {visual.code}
+                </span>
+                <h3 className="text-sm font-semibold">{group.category}</h3>
               </div>
               <ul className="space-y-2 p-5">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="flex gap-2 text-sm text-muted before:mt-2 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-accent/60 before:content-['']"
+                    className="flex gap-2 text-sm text-muted before:mt-2 before:h-1 before:w-1 before:shrink-0 before:bg-accent before:content-['']"
                   >
                     {item}
                   </li>

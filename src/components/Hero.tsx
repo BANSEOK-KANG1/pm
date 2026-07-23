@@ -33,7 +33,7 @@ export default function Hero() {
       <div className="relative mx-auto max-w-5xl px-6 py-16 md:min-h-[calc(100vh-4rem)] md:py-20">
         <div className="grid items-start gap-10 md:grid-cols-[minmax(220px,260px)_minmax(0,1fr)] md:gap-12 lg:gap-14">
           <aside className="mx-auto w-full max-w-[260px] md:sticky md:top-24 md:mx-0">
-            <div className="photo-glow relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className="photo-glow relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-border bg-surface">
               <Image
                 src={assetPath(profile.photoPath)}
                 alt={`${profile.nameKo} 프로필 사진`}
@@ -154,7 +154,7 @@ export default function Hero() {
             </div>
 
             <div className="mt-8 md:mt-10">
-              <span className="pill border-accent/30 bg-accent/10 text-accent">
+              <span className="desk-label">
                 PM Portfolio · Problem Solver Fit
               </span>
               <h2 className="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl md:leading-tight lg:text-4xl">
@@ -169,13 +169,13 @@ export default function Hero() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#build"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/90"
+                  className="inline-flex items-center gap-2 bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
                 >
                   직접 만든 앱 · API 보기 →
                 </a>
                 <a
                   href={assetPath("/work/")}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-accent/40 hover:text-accent"
+                  className="inline-flex items-center gap-2 border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-accent hover:text-accent"
                 >
                   Work Archive
                 </a>
@@ -183,7 +183,7 @@ export default function Hero() {
                   href="https://banseok-kang1.github.io/Growth/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-accent/40 hover:text-accent"
+                  className="inline-flex items-center gap-2 border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-accent hover:text-accent"
                 >
                   Growth 포트폴리오
                 </a>
@@ -195,21 +195,10 @@ export default function Hero() {
                 마케팅 현장에서 검증한 PM 역량
               </h3>
               <dl className="mt-5 grid gap-3 sm:grid-cols-2">
-                {profile.jdHighlights.map((item, i) => (
+                {profile.jdHighlights.map((item) => (
                   <div
                     key={item.label}
-                    className="card-elevated rounded-xl p-4"
-                    style={{
-                      borderLeftWidth: "3px",
-                      borderLeftColor: [
-                        "#2563eb",
-                        "#059669",
-                        "#7c3aed",
-                        "#d97706",
-                        "#0891b2",
-                        "#e11d48",
-                      ][i % 6],
-                    }}
+                    className="card-elevated rounded-sm border-l-2 border-l-accent p-4"
                   >
                     <dt className="text-sm font-semibold">{item.label}</dt>
                     <dd className="mt-1.5 text-sm leading-relaxed text-muted">

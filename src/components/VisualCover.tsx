@@ -19,23 +19,40 @@ export default function VisualCover({
 
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-br ${visual.gradient} ${className}`}
+      className={`relative overflow-hidden border-b border-border bg-foreground text-background ${className}`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(255,255,255,0.35),transparent_45%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_85%,rgba(0,0,0,0.2),transparent_50%)]" />
       <div
-        className={`relative flex items-center justify-center font-semibold text-white/90 ${
-          compact ? "min-h-[100px] text-3xl" : "min-h-[140px] text-5xl md:min-h-[160px] md:text-6xl"
+        className="pointer-events-none absolute inset-0 opacity-[0.12]"
+        style={{
+          backgroundImage:
+            "linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+      <div
+        className={`relative flex flex-col justify-between ${
+          compact ? "min-h-[96px] p-4" : "min-h-[132px] p-5 md:min-h-[148px] md:p-6"
         }`}
       >
-        <span className="drop-shadow-md">{visual.icon}</span>
+        <div className="flex items-start justify-between gap-3">
+          <span className="desk-label !text-background/55">{visual.label}</span>
+          {badge && (
+            <span className="border border-background/25 px-2 py-0.5 font-[family-name:var(--font-metric)] text-[10px] uppercase tracking-[0.12em] text-background/70">
+              {badge}
+            </span>
+          )}
+        </div>
+        <p
+          className={`font-[family-name:var(--font-metric)] font-semibold tabular-nums tracking-tight text-background ${
+            compact ? "text-3xl" : "text-4xl md:text-5xl"
+          }`}
+          style={{ color: "inherit" }}
+        >
+          <span style={{ color: visual.accent === "#0b7a6f" ? "#5eead4" : "#cbd5e1" }}>
+            {visual.code}
+          </span>
+        </p>
       </div>
-      {badge && (
-        <span className="absolute right-3 top-3 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
-          {badge}
-        </span>
-      )}
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent" />
     </div>
   );
 }

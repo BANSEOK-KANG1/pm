@@ -1,106 +1,35 @@
 export type ProjectVisual = {
-  gradient: string;
-  icon: string;
+  code: string;
+  label: string;
   accent: string;
 };
 
 const visuals: Record<string, ProjectVisual> = {
-  "day-anchor": {
-    gradient: "from-violet-600 via-purple-500 to-indigo-600",
-    icon: "📅",
-    accent: "#7c3aed",
-  },
-  "growth-analytics-hub": {
-    gradient: "from-sky-500 via-blue-500 to-indigo-600",
-    icon: "📊",
-    accent: "#2563eb",
-  },
-  "pm-portfolio": {
-    gradient: "from-slate-700 via-slate-600 to-blue-700",
-    icon: "✦",
-    accent: "#475569",
-  },
-  "yt-trend": {
-    gradient: "from-red-500 via-rose-500 to-orange-500",
-    icon: "▶",
-    accent: "#e11d48",
-  },
-  "kpop-ab-lab": {
-    gradient: "from-fuchsia-500 via-pink-500 to-violet-600",
-    icon: "🎵",
-    accent: "#c026d3",
-  },
-  "olist-dashboard": {
-    gradient: "from-emerald-500 via-teal-500 to-cyan-600",
-    icon: "🛒",
-    accent: "#059669",
-  },
-  "trend-review-analysis": {
-    gradient: "from-amber-500 via-orange-500 to-red-500",
-    icon: "📈",
-    accent: "#d97706",
-  },
-  "olist-ecommerce": {
-    gradient: "from-emerald-500 via-teal-500 to-cyan-600",
-    icon: "🛒",
-    accent: "#059669",
-  },
-  "kpop-ab-lab-case": {
-    gradient: "from-fuchsia-500 via-pink-500 to-violet-600",
-    icon: "🎵",
-    accent: "#c026d3",
-  },
-  structure: {
-    gradient: "from-blue-500 to-indigo-600",
-    icon: "◎",
-    accent: "#2563eb",
-  },
-  direction: {
-    gradient: "from-emerald-500 to-teal-600",
-    icon: "→",
-    accent: "#059669",
-  },
-  execution: {
-    gradient: "from-violet-500 to-purple-600",
-    icon: "⚡",
-    accent: "#7c3aed",
-  },
-  resilience: {
-    gradient: "from-orange-500 to-amber-600",
-    icon: "↻",
-    accent: "#ea580c",
-  },
-  marketing: {
-    gradient: "from-rose-500 to-pink-600",
-    icon: "◎",
-    accent: "#e11d48",
-  },
-  data: {
-    gradient: "from-blue-500 to-cyan-600",
-    icon: "◈",
-    accent: "#0284c7",
-  },
-  "app-dev": {
-    gradient: "from-violet-500 to-indigo-600",
-    icon: "◆",
-    accent: "#7c3aed",
-  },
-  api: {
-    gradient: "from-cyan-500 to-teal-600",
-    icon: "⇄",
-    accent: "#0891b2",
-  },
-  collab: {
-    gradient: "from-amber-500 to-orange-600",
-    icon: "✦",
-    accent: "#d97706",
-  },
+  "day-anchor": { code: "01", label: "PRODUCT", accent: "#0b7a6f" },
+  "growth-analytics-hub": { code: "02", label: "ANALYTICS", accent: "#0b7a6f" },
+  "pm-portfolio": { code: "03", label: "PORTFOLIO", accent: "#5c6570" },
+  "yt-trend": { code: "04", label: "CONTENT", accent: "#0b7a6f" },
+  "kpop-ab-lab": { code: "05", label: "EXPERIMENT", accent: "#0b7a6f" },
+  "olist-dashboard": { code: "06", label: "COMMERCE", accent: "#0b7a6f" },
+  "trend-review-analysis": { code: "07", label: "QUALITY", accent: "#0b7a6f" },
+  "olist-ecommerce": { code: "08", label: "COMMERCE", accent: "#0b7a6f" },
+  "kpop-ab-lab-case": { code: "05", label: "EXPERIMENT", accent: "#0b7a6f" },
+  "growth-portfolio": { code: "09", label: "GROWTH", accent: "#0b7a6f" },
+  structure: { code: "S1", label: "STRUCTURE", accent: "#0b7a6f" },
+  direction: { code: "S2", label: "DIRECTION", accent: "#0b7a6f" },
+  execution: { code: "S3", label: "EXECUTION", accent: "#0b7a6f" },
+  resilience: { code: "S4", label: "RESILIENCE", accent: "#5c6570" },
+  marketing: { code: "M1", label: "MARKETING", accent: "#0b7a6f" },
+  data: { code: "D1", label: "DATA", accent: "#0b7a6f" },
+  "app-dev": { code: "A1", label: "APP", accent: "#0b7a6f" },
+  api: { code: "A2", label: "API", accent: "#0b7a6f" },
+  collab: { code: "C1", label: "COLLAB", accent: "#5c6570" },
 };
 
 const fallback: ProjectVisual = {
-  gradient: "from-slate-500 to-slate-700",
-  icon: "◆",
-  accent: "#64748b",
+  code: "--",
+  label: "CASE",
+  accent: "#0b7a6f",
 };
 
 export function getProjectVisual(id: string): ProjectVisual {

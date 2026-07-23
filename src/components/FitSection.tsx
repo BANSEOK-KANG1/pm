@@ -23,22 +23,15 @@ export default function FitSection({ alt }: Props) {
           return (
             <div
               key={entry.id}
-              className="card-elevated overflow-hidden rounded-2xl"
-              style={{ borderLeft: `4px solid ${visual.accent}` }}
+              className="card-elevated overflow-hidden rounded-sm"
+              style={{ borderLeft: `2px solid ${visual.accent}` }}
             >
               <div className="flex items-center gap-3 border-b border-border bg-surface/50 px-5 py-3">
-                <span
-                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br text-sm font-bold text-white"
-                  style={{
-                    backgroundImage: `linear-gradient(135deg, ${visual.accent}, color-mix(in srgb, ${visual.accent} 70%, black))`,
-                  }}
-                >
-                  {visual.icon}
+                <span className="font-[family-name:var(--font-metric)] text-sm font-semibold tabular-nums text-accent">
+                  {visual.code}
                 </span>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
-                    Fit {i + 1}
-                  </p>
+                  <p className="desk-label">Fit {i + 1}</p>
                   <h3 className="font-semibold leading-snug">
                     {entry.requirement}
                   </h3>

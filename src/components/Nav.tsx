@@ -20,26 +20,22 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5">
-        <Link href="/" className="group flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-violet-600 text-xs font-bold text-white shadow-md shadow-accent/20">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+        <Link href="/" className="group flex items-baseline gap-2">
+          <span className="font-[family-name:var(--font-metric)] text-sm font-semibold tracking-tight">
             KB
           </span>
-          <span className="text-sm font-semibold tracking-tight">
-            강반석
-            <span className="ml-1.5 rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
-              PM
-            </span>
-          </span>
+          <span className="text-sm font-semibold tracking-tight">강반석</span>
+          <span className="desk-label !normal-case !tracking-[0.08em]">PM</span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-0.5 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full px-2.5 py-1 text-xs text-muted transition-colors hover:bg-accent/10 hover:text-accent"
+              className="px-2.5 py-1.5 font-[family-name:var(--font-metric)] text-[11px] uppercase tracking-[0.08em] text-muted transition-colors hover:text-accent"
             >
               {link.label}
             </a>
@@ -52,7 +48,7 @@ export default function Nav() {
           <button
             onClick={() => setOpen(!open)}
             aria-label="메뉴"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card"
+            className="flex h-8 w-8 items-center justify-center border border-border bg-card"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -87,7 +83,7 @@ export default function Nav() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block rounded-lg py-2 text-sm text-muted transition-colors hover:text-accent"
+              className="block py-2 font-[family-name:var(--font-metric)] text-xs uppercase tracking-[0.1em] text-muted transition-colors hover:text-accent"
             >
               {link.label}
             </a>
